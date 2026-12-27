@@ -1,3 +1,13 @@
+---
+title: Performance AI Assistant
+emoji: ⚡
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Performance AI Assistant
 
 Performance AI Assistant is a planned local portfolio application for performance testers who want to combine performance-testing knowledge, document retrieval, and local LLM assistance.
@@ -168,6 +178,32 @@ Cloud process cannot reach `localhost` on the developer PC. Public Streamlit
 Cloud deployment therefore requires an account/repository authorization and
 separate backend/LLM hosting, which cannot be completed by an assistant without
 those credentials.
+
+## Hugging Face Spaces Docker deployment
+
+This repository also contains a Docker deployment for Hugging Face Spaces.
+Create a new **Docker** Space and connect it to this GitHub repository. The
+Space should use the repository root Dockerfile and expose port `7860`.
+
+The container starts Ollama, downloads `llama3.2:1b` on first runtime startup
+when it is not already cached, starts FastAPI on port 8000, and starts Streamlit
+on port 7860. Ollama, FastAPI, and Streamlit are kept in the same container for
+this simplified deployment.
+
+Important limitations:
+
+- Free Hugging Face tiers may have CPU/RAM/disk limits and may sleep or restart.
+- Ollama model download and embedding model download can be slow on cold start.
+- Persistent storage may require paid/added Hugging Face storage; `/data` should
+  not be assumed durable across every free-tier restart.
+- The Docker route should be considered experimental until it is built and load-tested.
+- A public internet deployment should add authentication and access controls before
+  accepting confidential documents.
+
+Push code changes to the connected GitHub repository, then use the Space's
+restart/rebuild action as needed. GitHub-to-Hugging-Face integration behavior
+depends on the Space configuration and cannot be guaranteed from this local
+machine.
 
 ## Example questions
 
