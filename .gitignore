@@ -11,6 +11,7 @@ chroma_db/*
 *.tmp
 *.bak
 .streamlit/secrets.toml
+docs/screenshots/
 chroma_db/
 data/documents/*
 !data/documents/.gitkeep
